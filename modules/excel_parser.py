@@ -150,7 +150,10 @@ def parse_day(sheet, row, col, week_index):
     # Следуя из корпуса получаем время
     column_time = COLUMN_TIME_BUILDING_1 if building == "1" else COLUMN_TIME_BUILDING_2
     start_at, end_at = (
-        datetime.datetime.strptime(t, "%H.%M").strftime("%H:%M:%S")
+        datetime.datetime.strptime(
+            str(t).strip().replace("\xa0", " ").strip(),
+            "%H.%M",
+        ).strftime("%H:%M:%S")
         for t in parse_cell(sheet, row, column_time).split("-")
     )
 
